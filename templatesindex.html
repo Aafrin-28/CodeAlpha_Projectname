@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ChatBotAlpha</title>
+<script>
+function sendMessage() {
+    var msg = document.getElementById("userInput").value;
+    fetch(`/get?msg=${msg}`)
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("chatbox").innerHTML += "<br>You: " + msg + "<br>ChatBotAlpha: " + data;
+            document.getElementById("userInput").value = "";
+        });
+}
+</script>
+</head>
+<body>
+<h2>ChatBotAlpha</h2>
+<div id="chatbox"></div>
+<input type="text" id="userInput">
+<button onclick="sendMessage()">Send</button>
+</body>
+</html>
